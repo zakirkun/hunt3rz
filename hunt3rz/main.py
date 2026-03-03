@@ -9,6 +9,13 @@ import os
 import sys
 from typing import Optional
 
+try:
+    import litellm
+    litellm.telemetry = False
+    litellm.drop_params = True
+except ImportError:
+    pass
+
 import typer
 from rich.console import Console
 from rich.table import Table

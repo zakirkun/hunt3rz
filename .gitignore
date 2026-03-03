@@ -40,3 +40,5 @@ workspace/
 
 # Kali / Docker artifacts
 *.log
+
+logs/

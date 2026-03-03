@@ -6,6 +6,7 @@ Supports Claude (primary) and OpenAI (fallback) via OpenAI-compatible API.
 """
 
 import os
+import httpx
 from openai import AsyncOpenAI
 from cai.sdk.agents import OpenAIChatCompletionsModel, set_tracing_disabled
 
@@ -27,6 +28,7 @@ def make_claude_model(model: str | None = None) -> OpenAIChatCompletionsModel:
         openai_client=AsyncOpenAI(
             base_url="https://api.anthropic.com/v1",
             api_key=settings.anthropic_api_key or "no-key",
+            http_client=httpx.AsyncClient(timeout=httpx.Timeout(180.0)),
             default_headers={
                 "anthropic-version": "2023-06-01",
                 "anthropic-beta": "messages-2023-12-15",
@@ -44,6 +46,7 @@ def make_openai_model(model: str | None = None) -> OpenAIChatCompletionsModel:
         model=model_name,
         openai_client=AsyncOpenAI(
             api_key=settings.openai_api_key or "no-key",
+            http_client=httpx.AsyncClient(timeout=httpx.Timeout(180.0)),
         ),
     )
 
