@@ -1,0 +1,17 @@
+services:
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile.kali
+    container_name: kali-hunt3rz
+    # Privileged mode for network tools (tcpdump, nmap raw sockets, etc.)
+    privileged: true
+    # Use host network for direct reachability of targets
+    network_mode: host
+    # Keep container alive so hunt3rz can exec into it
+    tty: true
+    stdin_open: true
+    volumes:
+      # Share a workspace directory for file exchange
+      - ./workspace:/workspace
+    restart: unless-stopped

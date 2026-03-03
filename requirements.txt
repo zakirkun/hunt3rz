@@ -1,0 +1,21 @@
+# CAI Framework core
+cai-framework>=0.1.0
+
+# LLM clients
+openai>=1.60.0
+anthropic>=0.40.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+typer>=0.12.0
+rich>=13.0.0
+httpx>=0.27.0
+
+# Memory (SQLite is stdlib — no extra dep needed)
+# Graph processing (optional: visualise graphs as Mermaid or tree)
+networkx>=3.0         # optional: graph algorithms, future adjacency analysis
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.env
+.venv
+venv/
+ENV/
+
+# Testing
+.tox/
+.nox/
+.coverage
+.pytest_cache/
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+
+# Project-specific
+workspace/
+*.db
+*.db-journal
+*.pcap
+
+# Secrets — never commit these
+.env.local
+*.pem
+*.key
+
+# Kali / Docker artifacts
+*.log
